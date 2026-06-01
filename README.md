@@ -1,42 +1,32 @@
-# exercicio6.14.py
-# perguntar o numero de sala disponiveis 
+## exercido 6.14
 
-n_salas= int(input('digite o número de salas disponivis '))
+lugares_vagos=[10,2,1,3,4]#lista para contar quantos ingressos foram vendidos em cada sala 
+ingressos_vendidos = [0]*len(lugares_vagos)
 
-#inicializa a lis de lugares vagos com base na entrada de usuario
-
-lugares_vagos = [] 
-for i in range (n_salas):
-    lugares= int (input(f"DIGITE A QUANTIDADE DE LUGARES PARA A SALA {i+1}:"))
-    lugares_vagos.append (lugares)
-#lista para contar quantos ingresso foram vendidos em cada sala (conforme ex :6.14)
-
-ingressos_vendidos = [0] *len (lugares_vagos) # len (verifica e inclui)
-
-while True:
-    sala = int(input("\nSala (0 sai): "))
-
+while True:   #luoop infinito (como a condição é sempre verdadeira o codigo dentro dele roda repetidamente ate que seja forçado a parar)
+    sala= int(input('sala(0 sai)'))
     if sala == 0:
-        break
-
-# condiçoes 
-
-if sala>len (lugares_vagos) or sala <1 :
-    print ('Sala inválida')
-elif lugares_vagos [sala -1]==0:
-    print ('desculpe ,  sala lotada !')
-else: 
-    luga_desejados = int(input(f'Quantos lugares vc deseja ({lugares_vagos[sala - 1]}vagos):'))
+        break #(interronper e sair imediatamente de um loop )
     
-    if lugares_desejados > lugares_vagos[sala - 1]:
-            print("Esse número de lugares não está disponível.")
-    elif lugares_desejados < 0:
-            print("Número inválido")
+    if not (1<= sala <= len (lugares_vagos)):    # if estrutura fundamental usada para tomada de decisão
+        print ('sala inválida')
+    
+    elif lugares_vagos[1] == 0:  #acesse uma posiçao dentro da lista 
+        print('Desculpe ,  sala lotada ')
+    
     else:
-            lugares_vagos[sala - 1] -= lugares_desejados
-            ingressos_vendidos[sala - 1] += lugares_desejados
-            print(f"{lugares_desejados} lugares vendidos")
+        lugares=int(input (f"Quantos lugares você deseja({lugares_vagos [sala-1]}vagos):"))
+    
+    if lugares> lugares_vagos [sala-1]:
+        print('Esse número de lugares não esta disponível  ')
+    
+    elif lugares <0 :
+        print ('Número inválido')
 
+    else: 
+        lugares_vagos [sala -1 ]-= lugares # increment o contados de  ingressos vendidos 
+        ingressos_vendidos [sala -1] += lugares 
+        print (f"{lugares }lugares vendidos ")
 print("\nUtilização das salas")
 total_geral_vendas = 0
 for i, l in enumerate(lugares_vagos):
